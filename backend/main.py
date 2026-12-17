@@ -5,6 +5,8 @@ from datetime import datetime
 from fastapi import FastAPI, Query, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from community import router as community_router
+
 app = FastAPI(title="BRTS Raipur Bus Schedule API", version="1.0.0")
 
 # Configure CORS for frontend access
@@ -15,6 +17,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(community_router)
 
 # Load schedules dataset
 SCHEDULES_FILE = os.path.join(os.path.dirname(__file__), "schedules.json")

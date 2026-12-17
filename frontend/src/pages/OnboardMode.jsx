@@ -3,6 +3,8 @@ import rawSchedules from '../data/schedules.json';
 import { ALL_STATIONS } from '../components/StationPickerModal';
 import { t, getStationDisplayName } from '../utils/translations';
 import SOSModal from '../components/SOSModal';
+import { api, getApiBase } from '../lib/api';
+import { getPosition } from '../lib/geo';
 
 function timeToMins(tStr) {
   if (!tStr) return 0;
@@ -32,6 +34,8 @@ export default function OnboardMode({ lang = 'en' }) {
   const [manualOffset, setManualOffset] = useState(0); // in minutes
   const [isSOSOpen, setIsSOSOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState(null);
+  const [isSharing, setIsSharing] = useState(false);
+  const [shareError, setShareError] = useState(null);
 
   // Default departure time to 15 mins ago
   const [departureTimeStr, setDepartureTimeStr] = useState(() => {
@@ -177,6 +181,53 @@ export default function OnboardMode({ lang = 'en' }) {
       hasCompleted: elapsed >= totalDuration
     };
   }, [stopTimeline, currentClockMins, departureTimeStr, manualOffset]);
+
+  // Community: share this bus live with other riders while sharing is on.
+  const shareRoute = matchingTrip?.route_number;
+  const shareCurrent = liveLocation.currentStop?.stop_name || startStation;
+  const shareNext = liveLocation.nextStop?.stop_name || null;
+  useEffect(() => {
+    if (!isSharing) return;
+    let cancelled = false;
+    const send = async () => {
+      const pos = await getPosition();
+      if (cancelled) return;
+      try {
+        await api.shareLive({
+          route: shareRoute,
+          heading: direction,
+          current_stop: shareCurrent,
+          next_stop: shareNext,
+          lat: pos?.lat ?? null,
+          lng: pos?.lng ?? null,
+        });
+        setShareError(null);
+      } catch (e) {
+        setShareError(e.message || 'Could not reach server');
+      }
+    };
+    send();
+    const id = setInterval(send, 20000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [isSharing, shareRoute, direction, shareCurrent, shareNext]);
+
+  const toggleSharing = () => {
+    if (isSharing) {
+      setIsSharing(false);
+      api.stopLive().catch(() => {});
+      showToast('Stopped sharing this bus');
+    } else {
+      if (!getApiBase()) {
+        showToast('Set the server URL in Community ⚙️ first');
+        return;
+      }
+      setIsSharing(true);
+      showToast('Sharing this bus with riders');
+    }
+  };
 
   return (
     <div className="max-w-md mx-auto w-full px-4 pb-28 pt-2">
@@ -363,6 +414,29 @@ export default function OnboardMode({ lang = 'en' }) {
             style={{ width: `${liveLocation.progressPercent}%` }}
           />
         </div>
+      </div>
+
+      {/* Community: share this bus live */}
+      <div className={`glass-card rounded-3xl p-4 mb-4 border ${isSharing ? 'border-[#00E676]/60' : 'border-[#30363D]'} flex items-center justify-between gap-3`}>
+        <div className="min-w-0">
+          <p className="text-xs font-black text-white flex items-center gap-2">
+            {isSharing && <span className="w-2 h-2 rounded-full bg-[#00E676] animate-ping" />}
+            {isSharing
+              ? (lang === 'hi' ? 'यह बस साझा हो रही है' : lang === 'cg' ? 'ए बस साझा होवत हे' : 'Sharing this bus live')
+              : (lang === 'hi' ? 'अन्य यात्रियों की मदद करें' : lang === 'cg' ? 'आन सवारी मन के मदद करव' : 'Help other riders')}
+          </p>
+          <p className="text-[10px] text-gray-400 mt-0.5">
+            {shareError
+              ? <span className="text-[#FF2A54]">{shareError}</span>
+              : (lang === 'hi' ? 'स्टेशन वाले यात्री देख सकेंगे कि बस कहाँ है' : lang === 'cg' ? 'स्टेशन के सवारी देखहीं बस कहाँ हे' : 'Riders waiting at stops see where this bus is')}
+          </p>
+        </div>
+        <button
+          onClick={toggleSharing}
+          className={`flex-shrink-0 px-3 py-2 rounded-xl text-xs font-black active:scale-95 ${isSharing ? 'bg-[#161B22] border border-[#FF2A54]/60 text-[#FF2A54]' : 'bg-[#00E676] text-[#0D1117]'}`}
+        >
+          {isSharing ? (lang === 'en' ? 'Stop' : 'रोकें') : (lang === 'en' ? 'Share bus' : 'साझा करें')}
+        </button>
       </div>
 
       {/* Visual Stop-by-Stop Progression Timeline */}

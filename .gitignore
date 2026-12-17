@@ -25,8 +25,8 @@ develop-eggs/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -63,3 +63,4 @@ books/
 extracted_text.txt
 layout_text.txt
 pdf_items.json
+community.db
