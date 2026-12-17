@@ -77,7 +77,7 @@ export default function ScheduleView({ lang = 'en' }) {
           onClick={() => { setDirection('Railway Station to HNLU'); setSelectedRoute('ALL'); }}
           className={`p-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all ${direction.startsWith('Railway') ? 'border-[#00F5D4] bg-[#00F5D4]/10 text-white shadow-[0_0_15px_rgba(0,245,212,0.15)]' : 'border-[#30363D] bg-[#161B22]/70 text-gray-400 hover:text-white'}`}
         >
-          <span className="text-[10px] uppercase tracking-wider text-gray-400">
+          <span className="text-[11px] uppercase tracking-wider text-gray-400">
             {lang === 'hi' ? 'अप रूट' : lang === 'cg' ? 'जावत रूट' : 'Up Route'}
           </span>
           <span className="text-center">{t('toNavaRaipur', lang)}</span>
@@ -86,7 +86,7 @@ export default function ScheduleView({ lang = 'en' }) {
           onClick={() => { setDirection('HNLU to Railway Station'); setSelectedRoute('ALL'); }}
           className={`p-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-all ${direction.startsWith('HNLU') ? 'border-[#00F5D4] bg-[#00F5D4]/10 text-white shadow-[0_0_15px_rgba(0,245,212,0.15)]' : 'border-[#30363D] bg-[#161B22]/70 text-gray-400 hover:text-white'}`}
         >
-          <span className="text-[10px] uppercase tracking-wider text-gray-400">
+          <span className="text-[11px] uppercase tracking-wider text-gray-400">
             {lang === 'hi' ? 'डाउन रूट' : lang === 'cg' ? 'आवत रूट' : 'Down Route'}
           </span>
           <span className="text-center">{t('toRaipur', lang)}</span>
@@ -129,33 +129,33 @@ export default function ScheduleView({ lang = 'en' }) {
               >
                 {/* Trip Card Header */}
                 <div
-                  className="p-4 cursor-pointer flex items-center justify-between"
+                  className="p-4 cursor-pointer flex items-center justify-between gap-2"
                   onClick={() => toggleTrip(tripId)}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#0D1117] border border-[#30363D] flex flex-col items-center justify-center font-mono">
-                      <span className="text-[9px] text-[#00F5D4] font-bold">BRT</span>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-11 h-11 flex-shrink-0 rounded-xl bg-[#0D1117] border border-[#30363D] flex flex-col items-center justify-center font-mono">
+                      <span className="text-[11px] text-[#00F5D4] font-bold">BRT</span>
                       <span className="text-xs font-black text-white">{trip.route_number}</span>
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5 whitespace-nowrap">
                         <span className="text-base font-black text-white">{trip.departure_time}</span>
                         <span className="text-gray-500 text-xs">➔</span>
                         <span className="text-sm font-bold text-gray-300">{trip.arrival_time}</span>
                       </div>
-                      <p className="text-[11px] text-gray-400 mt-0.5">
+                      <p className="text-xs text-gray-400 mt-0.5 truncate">
                         {getStationDisplayName(trip.origin, lang)} ➔ {getStationDisplayName(trip.destination, lang)}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <div className="text-right">
-                      <span className="text-xs font-bold text-[#00F5D4] block">
+                  <div className="flex items-center gap-1.5 flex-shrink-0 pl-2">
+                    <div className="text-right whitespace-nowrap">
+                      <span className="text-sm font-bold text-[#00F5D4] block">
                         {trip.duration_mins} {t('mins', lang)}
                       </span>
-                      <span className="text-[10px] text-gray-500">
-                        {trip.stops?.length || 0} {t('intermediateStops', lang)}
+                      <span className="text-[11px] text-gray-500">
+                        {trip.stops?.length || 0} {lang === 'en' ? 'stops' : 'स्टॉप'}
                       </span>
                     </div>
                     <svg

@@ -172,7 +172,7 @@ export default function StationPickerModal({
 
           {/* Quick Hubs Shortcuts */}
           <div className="flex items-center gap-1.5 mt-3 overflow-x-auto pb-1 scrollbar-none">
-            <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider flex-shrink-0 mr-1">
+            <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider flex-shrink-0 mr-1">
               {t('popularHubs', lang)}
             </span>
             {POPULAR_HUBS.map(hub => {
@@ -182,7 +182,7 @@ export default function StationPickerModal({
                   key={hub}
                   type="button"
                   onClick={() => onSelect(hub)}
-                  className={`text-[10px] font-bold px-2.5 py-1 rounded-full border whitespace-nowrap transition-all ${
+                  className={`text-[11px] font-bold px-2.5 py-1 rounded-full border whitespace-nowrap transition-all ${
                     hub === currentValue
                       ? isOrigin
                         ? 'border-[#00F5D4] bg-[#00F5D4]/20 text-[#00F5D4]'
@@ -203,7 +203,7 @@ export default function StationPickerModal({
                 key={cat.key}
                 type="button"
                 onClick={() => setSelectedCategory(cat.key)}
-                className={`text-[10px] font-bold px-3 py-1 rounded-lg border whitespace-nowrap transition-all ${
+                className={`text-[11px] font-bold px-3 py-1 rounded-lg border whitespace-nowrap transition-all ${
                   selectedCategory === cat.key
                     ? 'bg-[#30363D] text-white border-gray-500 shadow-sm'
                     : 'bg-transparent text-gray-400 border-transparent hover:text-gray-200'
@@ -277,7 +277,7 @@ export default function StationPickerModal({
                           {displayName}
                         </span>
                         {isOpposite && (
-                          <span className="text-[9px] font-bold text-gray-400 bg-[#0D1117] px-1.5 py-0.5 rounded border border-[#30363D]">
+                          <span className="text-[11px] font-bold text-gray-400 bg-[#0D1117] px-1.5 py-0.5 rounded border border-[#30363D]">
                             {t('opposite', lang)}
                           </span>
                         )}
@@ -289,7 +289,7 @@ export default function StationPickerModal({
                   </div>
 
                   <div className="flex items-center gap-2 flex-shrink-0 pl-2">
-                    <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider px-2 py-0.5 rounded bg-[#0D1117] border border-[#30363D]">
+                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-2 py-0.5 rounded bg-[#0D1117] border border-[#30363D]">
                       {station.tag}
                     </span>
 

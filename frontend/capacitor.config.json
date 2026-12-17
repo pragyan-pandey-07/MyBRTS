@@ -8,5 +8,11 @@
   "server": {
     "androidScheme": "https",
     "cleartext": true
+  },
+  "backgroundColor": "#0D1117",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css"
+    }
   }
 }

@@ -5,7 +5,7 @@ import ScheduleView from './pages/ScheduleView';
 import OnboardMode from './pages/OnboardMode';
 import Community from './pages/Community';
 import { App as CapApp } from '@capacitor/app';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import BottomNav from './components/BottomNav';
 import Header from './components/Header';
 import BottomSheet from './components/BottomSheet';
@@ -26,6 +26,10 @@ function App() {
     document.documentElement.setAttribute('data-theme', `${colorTheme}-${mode}`);
     localStorage.setItem('theme_mode', mode);
     localStorage.setItem('theme_color', colorTheme);
+    if (Capacitor.isNativePlatform()) {
+      // DARK = light icons for dark backgrounds
+      SystemBars.setStyle({ style: mode === 'dark' ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
+    }
   }, [mode, colorTheme]);
 
   // Android hardware back button: close overlays, then go to the home tab, then exit.
@@ -42,7 +46,7 @@ function App() {
 
   return (
     <Router>
-      <div className="antialiased min-h-screen relative text-slate-200">
+      <div className="antialiased min-h-screen relative text-slate-200" style={{ paddingTop: 'var(--sat)' }}>
         {/* Background decorative elements */}
         <div className="leaf-bg pointer-events-none">
           <svg className="absolute top-20 left-10 opacity-5 text-[#00E676]" width="80" height="80" viewBox="0 0 24 24" fill="currentColor">
@@ -53,6 +57,7 @@ function App() {
           </svg>
         </div>
 
+        <div className="status-scrim" />
         <Header
           lang={lang}
           setLang={setLang}
@@ -61,7 +66,7 @@ function App() {
           onOpenTheme={() => setIsThemeOpen(true)}
         />
         
-        <main className="pb-16">
+        <main style={{ paddingBottom: 'calc(var(--sab) + 1rem)' }}>
           {view === 'schedule' ? (
             <ScheduleView lang={lang} />
           ) : view === 'community' ? (

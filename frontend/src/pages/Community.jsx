@@ -150,7 +150,7 @@ export default function Community({ lang = 'en' }) {
           <div className="w-10 h-10 rounded-2xl bg-[#00F5D4]/10 border border-[#00F5D4]/30 flex items-center justify-center text-xl">🤝</div>
           <div>
             <h2 className="text-base font-black text-white">{L(lang, 'Rider Community', 'यात्री समुदाय', 'सवारी समाज')}</h2>
-            <p className="text-[10px] text-gray-400">
+            <p className="text-[11px] text-gray-400">
               {L(lang, 'Live buses & reports from fellow riders', 'साथी यात्रियों से लाइव बसें और रिपोर्ट', 'संगी सवारी मन ले लाइव बस अऊ रिपोर्ट')}
             </p>
           </div>
@@ -174,7 +174,7 @@ export default function Community({ lang = 'en' }) {
       {showSettings && (
         <div className="glass-card rounded-3xl p-4 mb-4 border border-[#30363D] space-y-3">
           <div>
-            <label className="text-[10px] font-bold text-gray-400 block mb-1">{L(lang, 'Your nickname (optional)', 'आपका उपनाम (वैकल्पिक)', 'तोर नाव (मन होय त)')}</label>
+            <label className="text-[11px] font-bold text-gray-400 block mb-1">{L(lang, 'Your nickname (optional)', 'आपका उपनाम (वैकल्पिक)', 'तोर नाव (मन होय त)')}</label>
             <input value={nick} onChange={(e) => setNick(e.target.value)} maxLength={30} placeholder="Anonymous rider" className={inputCls} />
           </div>
           <button onClick={saveSettings} className="w-full py-2.5 rounded-xl bg-[#00F5D4] text-[#0D1117] text-xs font-black active:scale-95">
@@ -198,7 +198,7 @@ export default function Community({ lang = 'en' }) {
             <button
               key={r || 'all'}
               onClick={() => setRouteFilter(r)}
-              className={`px-3 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap border ${routeFilter === r ? 'bg-[#00F5D4]/15 border-[#00F5D4] text-[#00F5D4]' : 'bg-[#161B22] border-[#30363D] text-gray-400'}`}
+              className={`px-3 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap border ${routeFilter === r ? 'bg-[#00F5D4]/15 border-[#00F5D4] text-[#00F5D4]' : 'bg-[#161B22] border-[#30363D] text-gray-400'}`}
             >
               {r ? `BRT ${r}` : L(lang, 'All routes', 'सभी रूट', 'जम्मो रूट')}
             </button>
@@ -215,7 +215,7 @@ export default function Community({ lang = 'en' }) {
       {/* LIVE BUSES */}
       {tab === 'live' && (
         <div className="space-y-2">
-          <p className="text-[10px] text-gray-500 px-1">
+          <p className="text-[11px] text-gray-500 px-1">
             {L(lang, 'Riders on a bus can share it from the "On Bus" tab.', '"बस में" टैब से अपनी बस साझा करें।', '"बस म" टैब ले अपन बस साझा करव।')}
           </p>
           {live.buses.length === 0 && !error && (
@@ -232,7 +232,7 @@ export default function Community({ lang = 'en' }) {
                     {b.current_stop ? getStationDisplayName(b.current_stop, lang) : L(lang, 'On the way', 'रास्ते में', 'रस्ता म')}
                   </span>
                 </div>
-                <p className="text-[10px] text-gray-400 mt-0.5 truncate">
+                <p className="text-[11px] text-gray-400 mt-0.5 truncate">
                   {b.next_stop && <>→ {getStationDisplayName(b.next_stop, lang)} · </>}
                   {b.heading && <>{L(lang, 'towards', 'की ओर', 'कोती')} {b.heading} · </>}
                   {b.nickname || L(lang, 'a rider', 'एक यात्री', 'एक सवारी')}
@@ -242,17 +242,17 @@ export default function Community({ lang = 'en' }) {
                     href={`https://www.google.com/maps?q=${b.lat},${b.lng}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[10px] text-[#00F5D4] font-bold"
+                    className="text-[11px] text-[#00F5D4] font-bold"
                   >
                     📍 {L(lang, 'Open in Maps', 'मैप में खोलें', 'मैप म खोल')}
                   </a>
                 )}
               </div>
               <div className="text-right flex-shrink-0 pl-2">
-                <span className="inline-block px-2 py-0.5 rounded-lg bg-[#00F5D4]/15 border border-[#00F5D4]/50 text-[#00F5D4] text-[10px] font-black">
+                <span className="inline-block px-2 py-0.5 rounded-lg bg-[#00F5D4]/15 border border-[#00F5D4]/50 text-[#00F5D4] text-[11px] font-black">
                   BRT {b.route || '?'}
                 </span>
-                <p className="text-[10px] text-gray-500 mt-1 font-mono">{timeAgo(b.updated_at, live.server_time)}</p>
+                <p className="text-[11px] text-gray-500 mt-1 font-mono">{timeAgo(b.updated_at, live.server_time)}</p>
               </div>
             </div>
           ))}
@@ -263,7 +263,7 @@ export default function Community({ lang = 'en' }) {
       {tab === 'reports' && (
         <div className="space-y-3">
           <div className="glass-card rounded-3xl p-4 border border-[#30363D]">
-            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block mb-2">
+            <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider block mb-2">
               {L(lang, 'Report what you see', 'जो दिखे वह बताएं', 'जो दिखय तेन बता')}
             </span>
             <div className="grid grid-cols-4 gap-1.5 mb-3">
@@ -271,7 +271,7 @@ export default function Community({ lang = 'en' }) {
                 <button
                   key={r.id}
                   onClick={() => setRType(r.id)}
-                  className={`flex flex-col items-center py-2 rounded-xl border text-[9px] font-bold leading-tight ${rType === r.id ? 'bg-[#00F5D4]/15 border-[#00F5D4] text-white' : 'bg-[#0D1117] border-[#30363D] text-gray-400'}`}
+                  className={`flex flex-col items-center py-2 rounded-xl border text-[11px] font-bold leading-tight ${rType === r.id ? 'bg-[#00F5D4]/15 border-[#00F5D4] text-white' : 'bg-[#0D1117] border-[#30363D] text-gray-400'}`}
                 >
                   <span className="text-base mb-0.5">{r.icon}</span>
                   {r[lang] || r.en}
@@ -305,16 +305,16 @@ export default function Community({ lang = 'en' }) {
                   <p className="text-sm font-black text-white">
                     {ti.icon} {ti[lang] || ti.en}
                   </p>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-[11px] text-gray-400">
                     BRT {r.route || '?'} · {r.stop ? getStationDisplayName(r.stop, lang) : ''} · {timeAgo(r.created_at, reports.server_time)}
                   </p>
                   {r.note && <p className="text-xs text-gray-300 mt-1 break-words">“{r.note}”</p>}
-                  <p className="text-[10px] text-gray-500 mt-0.5">— {r.nickname || L(lang, 'a rider', 'एक यात्री', 'एक सवारी')}</p>
+                  <p className="text-[11px] text-gray-500 mt-0.5">— {r.nickname || L(lang, 'a rider', 'एक यात्री', 'एक सवारी')}</p>
                 </div>
                 <button
                   disabled={r.confirmed_by_me || r.mine}
                   onClick={() => confirm(r.id)}
-                  className={`flex-shrink-0 px-2.5 py-1.5 rounded-xl text-[10px] font-black border ${r.confirmed_by_me || r.mine ? 'border-[#30363D] text-gray-500' : 'border-[#00E676]/60 text-[#00E676] active:scale-95'}`}
+                  className={`flex-shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-black border ${r.confirmed_by_me || r.mine ? 'border-[#30363D] text-gray-500' : 'border-[#00E676]/60 text-[#00E676] active:scale-95'}`}
                 >
                   👍 {r.confirms}
                 </button>
@@ -332,7 +332,7 @@ export default function Community({ lang = 'en' }) {
               <button
                 key={b.id}
                 onClick={() => setBoard(b.id)}
-                className={`flex-1 px-2 py-1.5 rounded-lg text-[10px] font-bold border ${board === b.id ? 'bg-[#00F5D4]/15 border-[#00F5D4] text-[#00F5D4]' : 'bg-[#161B22] border-[#30363D] text-gray-400'}`}
+                className={`flex-1 px-2 py-1.5 rounded-lg text-[11px] font-bold border ${board === b.id ? 'bg-[#00F5D4]/15 border-[#00F5D4] text-[#00F5D4]' : 'bg-[#161B22] border-[#30363D] text-gray-400'}`}
               >
                 {b[lang] || b.en}
               </button>
@@ -362,10 +362,10 @@ export default function Community({ lang = 'en' }) {
             <div key={p.id} className="glass-card rounded-2xl p-3 border border-[#30363D]">
               <p className="text-xs text-white whitespace-pre-wrap break-words">{p.body}</p>
               <div className="flex justify-between items-center mt-1.5">
-                <span className="text-[10px] text-gray-500">
+                <span className="text-[11px] text-gray-500">
                   {p.nickname || L(lang, 'a rider', 'एक यात्री', 'एक सवारी')} · {timeAgo(p.created_at, posts.server_time)}
                 </span>
-                <button onClick={() => setReplyTo(replyTo === p.id ? null : p.id)} className="text-[10px] font-bold text-[#00F5D4]">
+                <button onClick={() => setReplyTo(replyTo === p.id ? null : p.id)} className="text-[11px] font-bold text-[#00F5D4]">
                   ↩ {L(lang, 'Reply', 'जवाब', 'जवाब')} {p.replies.length > 0 && `(${p.replies.length})`}
                 </button>
               </div>
@@ -374,7 +374,7 @@ export default function Community({ lang = 'en' }) {
                   {p.replies.map((r) => (
                     <div key={r.id}>
                       <p className="text-[11px] text-gray-200 whitespace-pre-wrap break-words">{r.body}</p>
-                      <span className="text-[9px] text-gray-500">{r.nickname || L(lang, 'a rider', 'एक यात्री', 'एक सवारी')} · {timeAgo(r.created_at, posts.server_time)}</span>
+                      <span className="text-[11px] text-gray-500">{r.nickname || L(lang, 'a rider', 'एक यात्री', 'एक सवारी')} · {timeAgo(r.created_at, posts.server_time)}</span>
                     </div>
                   ))}
                 </div>

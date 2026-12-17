@@ -152,7 +152,7 @@ export default function ThemeSelectorModal({
                       <span className="text-sm font-bold text-white block">
                         {tItem.name[lang] || tItem.name.en}
                       </span>
-                      <span className="text-[10px] text-gray-400 block">
+                      <span className="text-[11px] text-gray-400 block">
                         {tItem.desc[lang] || tItem.desc.en}
                       </span>
                     </div>
