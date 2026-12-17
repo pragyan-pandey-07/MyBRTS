@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ALL_STATIONS } from '../components/StationPickerModal';
 import { getStationDisplayName } from '../utils/translations';
-import { api, getApiBase, setApiBase, getNickname, setNickname, timeAgo } from '../lib/api';
+import { api, getApiBase, getNickname, setNickname, timeAgo } from '../lib/api';
 
 const ROUTES = ['101', '102', '105', '201', '202', '203', '204', '205', 'F-01'];
 
@@ -29,7 +29,6 @@ const inputCls = 'w-full bg-[#0D1117] border border-[#30363D] rounded-xl px-2.5 
 export default function Community({ lang = 'en' }) {
   const [tab, setTab] = useState('live'); // live | reports | board
   const [showSettings, setShowSettings] = useState(() => !getApiBase());
-  const [serverUrl, setServerUrl] = useState(getApiBase());
   const [nick, setNick] = useState(getNickname());
   const [status, setStatus] = useState(null); // {ok, msg}
   const [toast, setToast] = useState(null);
@@ -80,11 +79,11 @@ export default function Community({ lang = 'en' }) {
   }, [refresh]);
 
   const saveSettings = async () => {
-    setApiBase(serverUrl);
     setNickname(nick);
     try {
       const h = await api.health();
-      setStatus({ ok: true, msg: `Connected · ${h.total_trips ?? '?'} trips on server` });
+      void h;
+      setStatus({ ok: true, msg: 'Connected' });
       setShowSettings(false);
       refresh();
     } catch (e) {
@@ -165,6 +164,12 @@ export default function Community({ lang = 'en' }) {
         </button>
       </div>
 
+      {!getApiBase() && (
+        <div className="rounded-2xl p-3 mb-3 bg-[#FF2A54]/10 border border-[#FF2A54]/40 text-[11px] text-[#FF2A54] font-bold">
+          Community is not set up in this build (missing Firebase settings).
+        </div>
+      )}
+
       {/* Settings */}
       {showSettings && (
         <div className="glass-card rounded-3xl p-4 mb-4 border border-[#30363D] space-y-3">
@@ -172,12 +177,8 @@ export default function Community({ lang = 'en' }) {
             <label className="text-[10px] font-bold text-gray-400 block mb-1">{L(lang, 'Your nickname (optional)', 'आपका उपनाम (वैकल्पिक)', 'तोर नाव (मन होय त)')}</label>
             <input value={nick} onChange={(e) => setNick(e.target.value)} maxLength={30} placeholder="Anonymous rider" className={inputCls} />
           </div>
-          <div>
-            <label className="text-[10px] font-bold text-gray-400 block mb-1">{L(lang, 'Community server URL', 'सर्वर URL', 'सर्वर URL')}</label>
-            <input value={serverUrl} onChange={(e) => setServerUrl(e.target.value)} placeholder="https://your-backend.example.com" className={`${inputCls} font-mono`} autoCapitalize="off" autoCorrect="off" />
-          </div>
           <button onClick={saveSettings} className="w-full py-2.5 rounded-xl bg-[#00F5D4] text-[#0D1117] text-xs font-black active:scale-95">
-            {L(lang, 'Save & connect', 'सेव करें और जोड़ें', 'सेव कर अऊ जोड़')}
+            {L(lang, 'Save', 'सेव करें', 'सेव कर')}
           </button>
           {status && <p className={`text-[11px] font-bold ${status.ok ? 'text-[#00E676]' : 'text-[#FF2A54]'}`}>{status.msg}</p>}
         </div>

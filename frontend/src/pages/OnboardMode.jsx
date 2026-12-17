@@ -221,7 +221,7 @@ export default function OnboardMode({ lang = 'en' }) {
       showToast('Stopped sharing this bus');
     } else {
       if (!getApiBase()) {
-        showToast('Set the server URL in Community ⚙️ first');
+        showToast('Community is not set up in this build');
         return;
       }
       setIsSharing(true);
