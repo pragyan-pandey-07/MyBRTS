@@ -67,6 +67,14 @@ Run after any web change that should go into the app. GitHub Actions builds a
 debug APK on every push (Actions tab -> artifact). For Community in the APK, add
 the six `VITE_FIREBASE_*` values as repository variables.
 
+## Demo data
+```bash
+cd frontend && npm run seed
+```
+Loads sample reports (with confirmations), live buses and board posts into Firestore.
+Reports show for 1 hour and live buses for 3 minutes, so run it just before a demo.
+Board posts use fixed ids, so re-running never duplicates them. Flags: `--no-posts`, `--posts-only`.
+
 ## Not done yet
 - Firebase project not created / configured.
 - No moderation (flag/report) for posts.
