@@ -16,6 +16,13 @@ npm install && npm run dev      # http://localhost:5173
 npm run build                   # output in dist/
 npm run lint                    # oxlint
 ```
+### Open it on your phone (same Wi-Fi)
+`npm run dev` listens on the network. Use the **Network** address it prints
+(for example `http://192.168.1.20:5173`) in the phone's browser. For a production-like
+check use `npm run build && npm run preview` (port 4173). Notes: location and the
+siren may be restricted because the address is not https, and the computer's
+firewall must allow incoming connections.
+
 Copy `.env.example` to `.env.local` and fill in the six `VITE_FIREBASE_*` values
 to enable Community. Without them the rest of the app works and Community shows
 "not set up".
