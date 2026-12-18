@@ -1,4 +1,13 @@
-# Deploy: Cloudflare Pages (app) + Firebase (community)
+# Deploy: Firebase Hosting (web link) + Firebase (community)
+
+Simplest path (project `mybrts`), from the repo root:
+```bash
+cd frontend && npm install && npm run build && cd ..
+npx firebase-tools login
+npx firebase-tools deploy --only hosting,firestore:rules
+```
+The site is then at https://mybrts.web.app . Cloudflare Pages (below) is an alternative host.
+
 
 The timetable is bundled in the app and works offline. Only the Community tab and
 "Share bus" use Firebase (Firestore + anonymous sign-in). The Python backend in
