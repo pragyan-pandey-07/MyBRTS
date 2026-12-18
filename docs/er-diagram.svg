@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1140" viewBox="0 0 1520 1140" font-family="Helvetica, Arial, sans-serif">
+<rect width="1520" height="1140" fill="#ffffff"/>
+<text x="760" y="34" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">Tatpar BRT - Entity Relationship Diagram</text>
+<rect x="20" y="56" width="1120" height="1000" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="40" y="84" font-size="16" font-weight="700" fill="#1d4ed8">COMMUNITY DATA - Firebase (Firestore + Authentication)</text>
+<rect x="1160" y="56" width="340" height="1000" rx="16" fill="#f0fdfa" stroke="#5eead4" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1180" y="84" font-size="16" font-weight="700" fill="#0f766e">TIMETABLE DATA - bundled JSON</text>
+<rect x="40" y="430" width="260" height="94" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M40,438 a8,8 0 0 1 8,-8 h244 a8,8 0 0 1 8,8 v30 h-260 z" fill="#2563eb"/>
+<text x="170.0" y="447" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">USER</text>
+<text x="170.0" y="462" text-anchor="middle" font-size="10.5" fill="#dbeafe">Firebase Auth (anonymous)</text>
+<text x="54" y="484" font-size="14" fill="#0f172a" font-weight="700">uid</text>
+<text x="286" y="484" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">PK</text>
+<line x1="48" y1="490" x2="292" y2="490" stroke="#e2e8f0"/>
+<text x="54" y="506" font-size="14" fill="#0f172a">created_at</text>
+<rect x="440" y="130" width="300" height="248" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M440,138 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v30 h-300 z" fill="#2563eb"/>
+<text x="590.0" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">REPORT</text>
+<text x="590.0" y="162" text-anchor="middle" font-size="10.5" fill="#dbeafe">Firestore collection: reports</text>
+<text x="454" y="184" font-size="14" fill="#0f172a" font-weight="700">id</text>
+<text x="726" y="184" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">PK</text>
+<line x1="448" y1="190" x2="732" y2="190" stroke="#e2e8f0"/>
+<text x="454" y="206" font-size="14" fill="#0f172a" font-style="italic">uid</text>
+<text x="726" y="206" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">FK</text>
+<line x1="448" y1="212" x2="732" y2="212" stroke="#e2e8f0"/>
+<text x="454" y="228" font-size="14" fill="#0f172a">nickname</text>
+<line x1="448" y1="234" x2="732" y2="234" stroke="#e2e8f0"/>
+<text x="454" y="250" font-size="14" fill="#0f172a">type</text>
+<line x1="448" y1="256" x2="732" y2="256" stroke="#e2e8f0"/>
+<text x="454" y="272" font-size="14" fill="#0f172a">route</text>
+<line x1="448" y1="278" x2="732" y2="278" stroke="#e2e8f0"/>
+<text x="454" y="294" font-size="14" fill="#0f172a">stop</text>
+<line x1="448" y1="300" x2="732" y2="300" stroke="#e2e8f0"/>
+<text x="454" y="316" font-size="14" fill="#0f172a">note</text>
+<line x1="448" y1="322" x2="732" y2="322" stroke="#e2e8f0"/>
+<text x="454" y="338" font-size="14" fill="#0f172a">createdAt</text>
+<line x1="448" y1="344" x2="732" y2="344" stroke="#e2e8f0"/>
+<text x="454" y="360" font-size="14" fill="#0f172a">expireAt</text>
+<rect x="890" y="170" width="230" height="94" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M890,178 a8,8 0 0 1 8,-8 h214 a8,8 0 0 1 8,8 v30 h-230 z" fill="#2563eb"/>
+<text x="1005.0" y="187" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">REPORT_CONFIRMATION</text>
+<text x="1005.0" y="202" text-anchor="middle" font-size="10.5" fill="#dbeafe">field: reports.confirmedBy[ ]</text>
+<text x="904" y="224" font-size="14" fill="#0f172a" font-weight="700">report_id</text>
+<text x="1106" y="224" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">PK, FK</text>
+<line x1="898" y1="230" x2="1112" y2="230" stroke="#e2e8f0"/>
+<text x="904" y="246" font-size="14" fill="#0f172a" font-weight="700">uid</text>
+<text x="1106" y="246" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">PK, FK</text>
+<rect x="440" y="450" width="300" height="270" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M440,458 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v30 h-300 z" fill="#2563eb"/>
+<text x="590.0" y="467" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">LIVE_BUS</text>
+<text x="590.0" y="482" text-anchor="middle" font-size="10.5" fill="#dbeafe">Firestore collection: live</text>
+<text x="454" y="504" font-size="14" fill="#0f172a" font-weight="700">uid</text>
+<text x="726" y="504" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">PK, FK</text>
+<line x1="448" y1="510" x2="732" y2="510" stroke="#e2e8f0"/>
+<text x="454" y="526" font-size="14" fill="#0f172a">nickname</text>
+<line x1="448" y1="532" x2="732" y2="532" stroke="#e2e8f0"/>
+<text x="454" y="548" font-size="14" fill="#0f172a">route</text>
+<line x1="448" y1="554" x2="732" y2="554" stroke="#e2e8f0"/>
+<text x="454" y="570" font-size="14" fill="#0f172a">heading</text>
+<line x1="448" y1="576" x2="732" y2="576" stroke="#e2e8f0"/>
+<text x="454" y="592" font-size="14" fill="#0f172a">current_stop</text>
+<line x1="448" y1="598" x2="732" y2="598" stroke="#e2e8f0"/>
+<text x="454" y="614" font-size="14" fill="#0f172a">next_stop</text>
+<line x1="448" y1="620" x2="732" y2="620" stroke="#e2e8f0"/>
+<text x="454" y="636" font-size="14" fill="#0f172a">lat</text>
+<line x1="448" y1="642" x2="732" y2="642" stroke="#e2e8f0"/>
+<text x="454" y="658" font-size="14" fill="#0f172a">lng</text>
+<line x1="448" y1="664" x2="732" y2="664" stroke="#e2e8f0"/>
+<text x="454" y="680" font-size="14" fill="#0f172a">updatedAt</text>
+<line x1="448" y1="686" x2="732" y2="686" stroke="#e2e8f0"/>
+<text x="454" y="702" font-size="14" fill="#0f172a">expireAt</text>
+<rect x="440" y="770" width="300" height="204" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M440,778 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v30 h-300 z" fill="#2563eb"/>
+<text x="590.0" y="787" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">POST</text>
+<text x="590.0" y="802" text-anchor="middle" font-size="10.5" fill="#dbeafe">Firestore collection: posts</text>
+<text x="454" y="824" font-size="14" fill="#0f172a" font-weight="700">id</text>
+<text x="726" y="824" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">PK</text>
+<line x1="448" y1="830" x2="732" y2="830" stroke="#e2e8f0"/>
+<text x="454" y="846" font-size="14" fill="#0f172a" font-style="italic">uid</text>
+<text x="726" y="846" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">FK</text>
+<line x1="448" y1="852" x2="732" y2="852" stroke="#e2e8f0"/>
+<text x="454" y="868" font-size="14" fill="#0f172a" font-style="italic">parentId</text>
+<text x="726" y="868" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">FK (self)</text>
+<line x1="448" y1="874" x2="732" y2="874" stroke="#e2e8f0"/>
+<text x="454" y="890" font-size="14" fill="#0f172a">board</text>
+<line x1="448" y1="896" x2="732" y2="896" stroke="#e2e8f0"/>
+<text x="454" y="912" font-size="14" fill="#0f172a">nickname</text>
+<line x1="448" y1="918" x2="732" y2="918" stroke="#e2e8f0"/>
+<text x="454" y="934" font-size="14" fill="#0f172a">body</text>
+<line x1="448" y1="940" x2="732" y2="940" stroke="#e2e8f0"/>
+<text x="454" y="956" font-size="14" fill="#0f172a">createdAt</text>
+<rect x="1190" y="130" width="300" height="248" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+<path d="M1190,138 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v30 h-300 z" fill="#0f766e"/>
+<text x="1340.0" y="147" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">TRIP</text>
+<text x="1340.0" y="162" text-anchor="middle" font-size="10.5" fill="#dbeafe">schedules.json (194 trips)</text>
+<text x="1204" y="184" font-size="14" fill="#0f172a" font-weight="700">id</text>
+<text x="1476" y="184" text-anchor="end" font-size="12" fill="#0f766e" font-weight="700">PK</text>
+<line x1="1198" y1="190" x2="1482" y2="190" stroke="#e2e8f0"/>
+<text x="1204" y="206" font-size="14" fill="#0f172a">service_type</text>
+<line x1="1198" y1="212" x2="1482" y2="212" stroke="#e2e8f0"/>
+<text x="1204" y="228" font-size="14" fill="#0f172a">route_number</text>
+<line x1="1198" y1="234" x2="1482" y2="234" stroke="#e2e8f0"/>
+<text x="1204" y="250" font-size="14" fill="#0f172a">direction</text>
+<line x1="1198" y1="256" x2="1482" y2="256" stroke="#e2e8f0"/>
+<text x="1204" y="272" font-size="14" fill="#0f172a">origin</text>
+<line x1="1198" y1="278" x2="1482" y2="278" stroke="#e2e8f0"/>
+<text x="1204" y="294" font-size="14" fill="#0f172a">destination</text>
+<line x1="1198" y1="300" x2="1482" y2="300" stroke="#e2e8f0"/>
+<text x="1204" y="316" font-size="14" fill="#0f172a">departure_time</text>
+<line x1="1198" y1="322" x2="1482" y2="322" stroke="#e2e8f0"/>
+<text x="1204" y="338" font-size="14" fill="#0f172a">arrival_time</text>
+<line x1="1198" y1="344" x2="1482" y2="344" stroke="#e2e8f0"/>
+<text x="1204" y="360" font-size="14" fill="#0f172a">duration_mins</text>
+<rect x="1190" y="470" width="300" height="138" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+<path d="M1190,478 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v30 h-300 z" fill="#0f766e"/>
+<text x="1340.0" y="487" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">TRIP_STOP</text>
+<text x="1340.0" y="502" text-anchor="middle" font-size="10.5" fill="#dbeafe">stops[ ] inside each trip</text>
+<text x="1204" y="524" font-size="14" fill="#0f172a" font-weight="700">trip_id</text>
+<text x="1476" y="524" text-anchor="end" font-size="12" fill="#0f766e" font-weight="700">PK, FK</text>
+<line x1="1198" y1="530" x2="1482" y2="530" stroke="#e2e8f0"/>
+<text x="1204" y="546" font-size="14" fill="#0f172a" font-weight="700">seq</text>
+<text x="1476" y="546" text-anchor="end" font-size="12" fill="#0f766e" font-weight="700">PK</text>
+<line x1="1198" y1="552" x2="1482" y2="552" stroke="#e2e8f0"/>
+<text x="1204" y="568" font-size="14" fill="#0f172a" font-style="italic">stop_name</text>
+<text x="1476" y="568" text-anchor="end" font-size="12" fill="#0f766e" font-weight="700">FK</text>
+<line x1="1198" y1="574" x2="1482" y2="574" stroke="#e2e8f0"/>
+<text x="1204" y="590" font-size="14" fill="#0f172a">time</text>
+<rect x="1190" y="710" width="300" height="138" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+<path d="M1190,718 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v30 h-300 z" fill="#0f766e"/>
+<text x="1340.0" y="727" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">STATION</text>
+<text x="1340.0" y="742" text-anchor="middle" font-size="10.5" fill="#dbeafe">station list in the app</text>
+<text x="1204" y="764" font-size="14" fill="#0f172a" font-weight="700">name</text>
+<text x="1476" y="764" text-anchor="end" font-size="12" fill="#0f766e" font-weight="700">PK</text>
+<line x1="1198" y1="770" x2="1482" y2="770" stroke="#e2e8f0"/>
+<text x="1204" y="786" font-size="14" fill="#0f172a">subtitle</text>
+<line x1="1198" y1="792" x2="1482" y2="792" stroke="#e2e8f0"/>
+<text x="1204" y="808" font-size="14" fill="#0f172a">tag</text>
+<line x1="1198" y1="814" x2="1482" y2="814" stroke="#e2e8f0"/>
+<text x="1204" y="830" font-size="14" fill="#0f172a">category</text>
+<polyline points="300,455 350,455 350,250 440,250" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="314" y="448" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1</text>
+<text x="424" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">N</text>
+<rect x="325.0" y="347" width="50.0" height="20" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="350" y="362" text-anchor="middle" font-size="12" fill="#334155">posts</text>
+<polyline points="300,480 410,480 410,590 440,590" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="314" y="473" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1</text>
+<text x="434" y="573" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">0..1</text>
+<rect x="381.4" y="523" width="57.2" height="20" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="410" y="538" text-anchor="middle" font-size="12" fill="#334155">shares</text>
+<polyline points="300,505 380,505 380,870 440,870" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="314" y="525" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1</text>
+<text x="424" y="863" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">N</text>
+<rect x="351.4" y="677" width="57.2" height="20" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="380" y="692" text-anchor="middle" font-size="12" fill="#334155">writes</text>
+<polyline points="170,430 170,108 1005,108 1005,170" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="184" y="416" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1</text>
+<text x="1019" y="164" text-anchor="start" font-size="14" font-weight="700" fill="#0f172a">N</text>
+<rect x="564.2" y="95" width="71.6" height="20" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="600" y="110" text-anchor="middle" font-size="12" fill="#334155">confirms</text>
+<polyline points="740,215 890,215" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="752" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1</text>
+<text x="876" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">N</text>
+<rect x="754.0" y="227" width="122.0" height="20" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="815" y="242" text-anchor="middle" font-size="12" fill="#334155">is confirmed by</text>
+<polyline points="740,840 795,840 795,910 740,910" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="752" y="833" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1</text>
+<text x="752" y="930" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">N</text>
+<rect x="817.0" y="862" width="86.0" height="20" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="860" y="877" text-anchor="middle" font-size="12" fill="#334155">replies to</text>
+<polyline points="740,630 1190,550" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="886.0" y="562" width="158.0" height="20" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="965" y="577" text-anchor="middle" font-size="12" fill="#334155">route / stop by name</text>
+<polyline points="1340,374 1340,470" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1352" y="394" text-anchor="start" font-size="14" font-weight="700" fill="#0f172a">1</text>
+<text x="1352" y="462" text-anchor="start" font-size="14" font-weight="700" fill="#0f172a">N</text>
+<rect x="1382.2" y="411" width="35.6" height="20" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="1400" y="426" text-anchor="middle" font-size="12" fill="#334155">has</text>
+<polyline points="1340,710 1340,604" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1352" y="696" text-anchor="start" font-size="14" font-weight="700" fill="#0f172a">1</text>
+<text x="1352" y="626" text-anchor="start" font-size="14" font-weight="700" fill="#0f172a">N</text>
+<rect x="1377.0" y="647" width="86.0" height="20" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="1420" y="662" text-anchor="middle" font-size="12" fill="#334155">visited by</text>
+<rect x="20" y="1076" width="1480" height="50" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="36" y="1098" text-anchor="start" font-size="12.5" fill="#334155">PK = primary key   FK = foreign key (a stored uid / id that points to another entity)   1 = one   N = many   0..1 = zero or one</text>
+<text x="36" y="1116" text-anchor="start" font-size="11.5" fill="#475569">Firestore is a document database, so this is the logical model. Dashed line = reference by name (route and stop names in reports and live buses match the timetable). REPORT_CONFIRMATION is stored as a list inside each report.</text>
+</svg>
