@@ -1,5 +1,6 @@
 export const TRANSLATIONS = {
   en: {
+    community: "Community",
     appName: "Tatpar BRT",
     subName: "Nava Raipur",
     live: "Live",
@@ -94,6 +95,7 @@ export const TRANSLATIONS = {
     sirenWarning: "Loud siren to alert passengers & driver"
   },
   hi: {
+    community: "समुदाय",
     appName: "तत्पर बीआरटी",
     subName: "नवा रायपुर",
     live: "लाइव",
@@ -188,6 +190,7 @@ export const TRANSLATIONS = {
     sirenWarning: "आसपास के लोगों और चालक दल को सचेत करने हेतु"
   },
   cg: {
+    community: "समाज",
     appName: "तत्पर बीआरटी",
     subName: "नवा रायपुर",
     live: "लाइव",

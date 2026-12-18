@@ -3,6 +3,9 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import LiveTracking from './pages/LiveTracking';
 import ScheduleView from './pages/ScheduleView';
 import OnboardMode from './pages/OnboardMode';
+import Community from './pages/Community';
+import { App as CapApp } from '@capacitor/app';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import BottomNav from './components/BottomNav';
 import Header from './components/Header';
 import BottomSheet from './components/BottomSheet';
@@ -11,7 +14,7 @@ import ThemeSelectorModal from './components/ThemeSelectorModal';
 function App() {
   const [lang, setLang] = useState('en');
   const [sheet, setSheet] = useState(null); // 'fare' or null
-  const [view, setView] = useState('linear'); // 'linear', 'onboard', or 'schedule'
+  const [view, setView] = useState('linear'); // 'linear', 'onboard', 'schedule', or 'community'
 
   // Dark & Light Mode and Theme Palette State
   const [mode, setMode] = useState(() => localStorage.getItem('theme_mode') || 'dark');
@@ -23,11 +26,27 @@ function App() {
     document.documentElement.setAttribute('data-theme', `${colorTheme}-${mode}`);
     localStorage.setItem('theme_mode', mode);
     localStorage.setItem('theme_color', colorTheme);
+    if (Capacitor.isNativePlatform()) {
+      // DARK = light icons for dark backgrounds
+      SystemBars.setStyle({ style: mode === 'dark' ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
+    }
   }, [mode, colorTheme]);
+
+  // Android hardware back button: close overlays, then go to the home tab, then exit.
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const handle = CapApp.addListener('backButton', () => {
+      if (isThemeOpen) setIsThemeOpen(false);
+      else if (sheet) setSheet(null);
+      else if (view !== 'linear') setView('linear');
+      else CapApp.exitApp();
+    });
+    return () => { handle.then(h => h.remove()); };
+  }, [isThemeOpen, sheet, view]);
 
   return (
     <Router>
-      <div className="antialiased min-h-screen relative text-slate-200">
+      <div className="antialiased min-h-screen relative text-slate-200" style={{ paddingTop: 'var(--sat)' }}>
         {/* Background decorative elements */}
         <div className="leaf-bg pointer-events-none">
           <svg className="absolute top-20 left-10 opacity-5 text-[#00E676]" width="80" height="80" viewBox="0 0 24 24" fill="currentColor">
@@ -38,6 +57,7 @@ function App() {
           </svg>
         </div>
 
+        <div className="status-scrim" />
         <Header
           lang={lang}
           setLang={setLang}
@@ -46,9 +66,11 @@ function App() {
           onOpenTheme={() => setIsThemeOpen(true)}
         />
         
-        <main className="pb-16">
+        <main style={{ paddingBottom: 'calc(var(--sab) + 1rem)' }}>
           {view === 'schedule' ? (
             <ScheduleView lang={lang} />
+          ) : view === 'community' ? (
+            <Community lang={lang} />
           ) : view === 'onboard' ? (
             <OnboardMode lang={lang} />
           ) : (
