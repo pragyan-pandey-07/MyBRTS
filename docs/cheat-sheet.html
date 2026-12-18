@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 9mm; }
+*{box-sizing:border-box} body{font-family:Helvetica,Arial,sans-serif;font-size:8.9pt;line-height:1.3;color:#111;margin:0}
+.top{background:#0f766e;color:#fff;padding:6px 10px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.top h1{font-size:14pt;margin:0}.top span{font-size:8pt;opacity:.95}
+.nums{display:flex;gap:5px;margin-bottom:6px}.nums div{flex:1;background:#ecfeff;border:1px solid #67e8f9;border-radius:5px;text-align:center;padding:3px 2px}
+.nums b{display:block;font-size:11pt;color:#0e7490}.nums small{font-size:7.6pt;color:#334155}
+.cols{column-count:2;column-gap:10px}
+.box{break-inside:avoid;border:1px solid #cbd5e1;border-radius:5px;padding:4px 7px 5px;margin-bottom:5px}
+h2{font-size:9.8pt;margin:0 0 2px;color:#1d4ed8;text-transform:uppercase;letter-spacing:.3px}
+.box.warn{background:#fff7ed;border-color:#fdba74}.box.warn h2{color:#c2410c}
+ul{margin:0;padding-left:11px}li{margin:0 0 1px}
+code{background:#f1f5f9;padding:0 2px;border-radius:2px;font-size:8.6pt}
+table{border-collapse:collapse;width:100%}td{border-top:1px solid #e2e8f0;padding:1px 3px;vertical-align:top}td:first-child{font-weight:700;white-space:nowrap;width:30%}
+.arch{font-family:Menlo,Consolas,monospace;font-size:7.9pt;background:#f8fafc;border-radius:4px;padding:3px 5px;white-space:pre;line-height:1.25}
+.q b{color:#0f766e}.q p{margin:0 0 2px}
+.foot{margin-top:2px;font-size:7.6pt;color:#475569;text-align:center}
+</style></head><body>
+<div class="top"><h1>Tatpar BRT - Viva Cheat Sheet</h1><span>Raipur - Nava Raipur BRTS rider app | Android APK + iPhone web app</span></div>
+<div class="nums">
+<div><b>194</b><small>trips in timetable</small></div><div><b>21</b><small>stations</small></div><div><b>9</b><small>routes (101-105, 201-205, F-01)</small></div>
+<div><b>3</b><small>languages EN / HI / CG</small></div><div><b>3</b><small>Firestore collections</small></div><div><b>20/20</b><small>security-rule tests pass</small></div></div>
+<div class="cols">
+<div class="box"><h2>What it is</h2>Mobile-first app for BRTS riders. <b>Problem:</b> timetable only in a PDF, no live tracking, no way for riders to warn each other. <b>Users:</b> commuters, students, officials, visitors. Works <b>offline</b> for timetables; <b>community</b> features need internet.</div>
+<div class="box"><h2>Main features</h2><ul>
+<li><b>Trip finder</b>: From/To + weekday/weekend, all matching buses</li>
+<li><b>On Bus</b>: estimates current &amp; next stop, progress, +/-5 min delay fix</li>
+<li><b>SOS</b>: offline siren, call 112/1091/108/control room, WhatsApp share</li>
+<li><b>Schedule</b> &amp; <b>Fare</b> screens</li>
+<li><b>Community</b>: live shared buses, crowd reports (confirm), boards + replies</li>
+<li>3 languages, 4 themes x dark/light, Android back button</li></ul></div>
+<div class="box"><h2>Architecture</h2><div class="arch">Phone / browser
+ React app + bundled timetable JSON (offline)
+   |-- Firebase Auth (anonymous user id)
+   '-- Cloud Firestore: reports | live | posts
+Android = web app inside Capacitor WebView (APK)
+Web = static site (Firebase Hosting/Cloudflare) -> PWA</div></div>
+<div class="box"><h2>Tech stack - why</h2><table>
+<tr><td>React 19</td><td>component UI and state</td></tr>
+<tr><td>Vite 8</td><td>fast dev server and build</td></tr>
+<tr><td>Tailwind 3</td><td>mobile-first styling</td></tr>
+<tr><td>Capacitor 9</td><td>wraps web app as APK, same code</td></tr>
+<tr><td>Firebase</td><td>auth + database + rules, no server to run</td></tr>
+<tr><td>GitHub Actions</td><td>auto-builds APK on each push</td></tr>
+<tr><td>FastAPI (Python)</td><td>timetable REST API - <b>app does not use it</b></td></tr></table></div>
+<div class="box"><h2>Data / database (NoSQL)</h2><ul>
+<li><code>reports</code>: uid, type, route, stop, note, confirmedBy[ ], createdAt</li>
+<li><code>live</code> (doc id = uid): route, current/next stop, lat, lng, updatedAt</li>
+<li><code>posts</code>: uid, board, body, parentId (replies), createdAt</li>
+<li>Timetable: PDF -> Python script -> <code>schedules.json</code> (bundled)</li>
+<li>Reports show 1 h; live bus vanishes after 3 min; <code>expireAt</code> for auto-delete</li></ul></div>
+<div class="box"><h2>How it works (algorithms)</h2><ul>
+<li><b>Trip finder</b>: per trip find From stop, then a <i>later</i> To stop (= right direction); duration = arrive - depart (+24 h past midnight); sort by time</li>
+<li><b>Time</b>: "07:15 AM" -> minutes since midnight</li>
+<li><b>On Bus</b>: elapsed = now - departure + offset; current stop = last stop with offset &lt;= elapsed; progress = elapsed / duration. <i>Estimate, not GPS</i></li>
+<li><b>Siren</b>: Web Audio, 960 / 770 Hz every 350 ms</li>
+<li><b>Share bus</b>: write every 20 s; others poll every 15 s</li></ul></div>
+<div class="box"><h2>Security</h2><ul>
+<li><b>Auth</b>: Firebase anonymous sign-in (no login screen)</li>
+<li><b>Rules</b>: write only as yourself; valid type/board; length limits; server timestamps; confirm once; no edit/delete of reports and posts</li>
+<li>Also: input limits and posting throttle in app; location opt-in</li>
+<li>Firebase web key is <b>public by design</b>; rules protect data</li></ul></div>
+<div class="box"><h2>Testing &amp; deployment</h2><ul>
+<li>Rules tested in Firebase emulator: 20 checks (found + fixed a fake-confirmation hole)</li>
+<li>End-to-end run against live Firestore; checked at S25 phone size</li>
+<li>APK: GitHub Actions, app id <code>in.tatpar.brt</code>, Android 8+</li>
+<li>iPhone: open web link in Safari -> Add to Home Screen</li></ul></div>
+<div class="box warn"><h2>Say these first (limitations)</h2><ul>
+<li>Bus position is a timetable <b>estimate</b>; real GPS needs riders sharing</li>
+<li>Share-bus updates only while app is open; no background tracking</li>
+<li>Posting limits are in-app only (bypassable); no moderation yet</li>
+<li>Anonymous identity resets if app data is cleared</li>
+<li>Timetable is static (re-run script + rebuild to update); debug APK, not Play Store</li>
+<li>Python backend exists but the app uses Firebase instead</li></ul></div>
+<div class="box q"><h2>Top questions - short answers</h2>
+<p><b>Why Capacitor?</b> One codebase for Android + web; app is mostly UI.</p>
+<p><b>Why Firebase?</b> No server to run, built-in auth + security rules, free tier.</p>
+<p><b>Why NoSQL?</b> Simple documents, realtime-friendly, no migrations.</p>
+<p><b>Offline how?</b> Timetable bundled in the app; service worker caches the web app.</p>
+<p><b>Stop users editing others' data?</b> Security rules check the signed-in uid on every write.</p>
+<p><b>Key in code a risk?</b> No - public config; rules + auth do the protecting.</p>
+<p><b>Past midnight?</b> Add 1440 min when arrival &lt; departure.</p>
+<p><b>Languages?</b> <code>t(key, lang)</code> dictionary for EN / HI / CG.</p>
+<p><b>Themes?</b> CSS variables on &lt;html&gt;, saved in localStorage.</p>
+<p><b>Next?</b> Real GPS, notifications, moderation, accounts, nearest stop.</p>
+<p><b>AI use?</b> Acknowledge it (Claude helped write code); each member explains their own part.</p></div>
+</div>
+<div class="foot">Repo: github.com/pragyan-pandey-07/MyBRTS (branch claude/admiring-rubin-heofoq) | Firebase project: mybrts | Docs: FRONTEND.md, BACKEND.md, docs/er-diagram.png, docs/VIVA_PREP.md</div>
+</body></html>
