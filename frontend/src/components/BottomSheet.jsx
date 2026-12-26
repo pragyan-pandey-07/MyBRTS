@@ -39,7 +39,7 @@ export default function BottomSheet({ sheet, setSheet, lang = 'en' }) {
 
             <div className="w-full bg-[#0D1117] rounded-2xl border border-[#30363D] overflow-hidden shadow-xl">
               <table className="w-full text-xs text-left text-gray-300">
-                <thead className="text-[10px] text-[#00F5D4] uppercase bg-[#161B22] border-b border-[#30363D] tracking-wider">
+                <thead className="text-[11px] text-[#00F5D4] uppercase bg-[#161B22] border-b border-[#30363D] tracking-wider">
                   <tr>
                     <th className="px-4 py-3 font-bold">{t('routeSegment', lang)}</th>
                     <th className="px-4 py-3 text-right font-bold">{t('fareAmount', lang)}</th>

@@ -126,7 +126,7 @@ Please assist or send help immediately!`;
 
           {/* Current Bus Status Info Pill */}
           <div className="bg-[#0D1117] p-3 rounded-2xl border border-[#30363D] mb-4 text-xs">
-            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">
+            <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider block">
               {lang === 'hi' ? 'सवारी विवरण (लोकेशन)' : lang === 'cg' ? 'लोकेशन विवरण' : 'Live Journey Telemetry'}
             </span>
             <p className="text-sm font-bold text-white mt-0.5">
@@ -150,14 +150,14 @@ Please assist or send help immediately!`;
               <span className="text-lg">{isSirenPlaying ? '🔊' : '📢'}</span>
               <span>{isSirenPlaying ? t('stopSiren', lang) : t('soundSiren', lang)}</span>
             </button>
-            <p className="text-[10px] text-gray-400 text-center mt-1">
+            <p className="text-[11px] text-gray-400 text-center mt-1">
               {t('sirenWarning', lang)}
             </p>
           </div>
 
           {/* Instant Call Emergency Numbers */}
           <div className="space-y-2 mb-4">
-            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block px-1">
+            <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider block px-1">
               {lang === 'hi' ? 'सीधा आपातकालीन कॉल' : lang === 'cg' ? 'तुरते फोन लगाओ' : 'One-Tap Emergency Calling'}
             </span>
 
@@ -172,7 +172,7 @@ Please assist or send help immediately!`;
                 </div>
                 <div>
                   <p className="text-xs font-bold">{t('policeHelpline', lang)}</p>
-                  <p className="text-[10px] text-gray-400">National Unified Emergency</p>
+                  <p className="text-[11px] text-gray-400">National Unified Emergency</p>
                 </div>
               </div>
               <span className="text-xs font-black text-red-400 group-hover:translate-x-1 transition-transform">
@@ -191,7 +191,7 @@ Please assist or send help immediately!`;
                 </div>
                 <div>
                   <p className="text-xs font-bold">{t('womenHelpline', lang)}</p>
-                  <p className="text-[10px] text-gray-400">24x7 Women Passenger Safety</p>
+                  <p className="text-[11px] text-gray-400">24x7 Women Passenger Safety</p>
                 </div>
               </div>
               <span className="text-xs font-black text-purple-400 group-hover:translate-x-1 transition-transform">
@@ -210,7 +210,7 @@ Please assist or send help immediately!`;
                 </div>
                 <div>
                   <p className="text-xs font-bold">{t('ambulance', lang)}</p>
-                  <p className="text-[10px] text-gray-400">Ambulance & Trauma Service</p>
+                  <p className="text-[11px] text-gray-400">Ambulance & Trauma Service</p>
                 </div>
               </div>
               <span className="text-xs font-black text-emerald-400 group-hover:translate-x-1 transition-transform">
@@ -224,12 +224,12 @@ Please assist or send help immediately!`;
               className="flex items-center justify-between p-3 rounded-2xl bg-[#0D1117] border border-[#30363D] hover:border-[#00F5D4] transition-all text-white group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-[10px] shadow">
+                <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-[11px] shadow">
                   BRTS
                 </div>
                 <div>
                   <p className="text-xs font-bold">Raipur BRTS Control Room</p>
-                  <p className="text-[10px] text-gray-400">0771-2422000</p>
+                  <p className="text-[11px] text-gray-400">0771-2422000</p>
                 </div>
               </div>
               <span className="text-xs font-black text-blue-400 group-hover:translate-x-1 transition-transform">

@@ -177,23 +177,23 @@ export default function LiveTracking({ view = 'linear', lang = 'en' }) {
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
                           {t('fromOrigin', lang)}
                         </span>
-                        <span className="text-[9px] font-bold text-gray-400 bg-[#161B22] px-1.5 py-0.2 rounded border border-[#30363D]">
+                        <span className="text-[11px] font-bold text-gray-400 bg-[#161B22] px-1.5 py-0.2 rounded border border-[#30363D]">
                           {fromDetail.tag}
                         </span>
                       </div>
                       <span className="text-sm font-black text-white block truncate mt-0.5">
                         {getStationDisplayName(fromDetail.name, lang)}
                       </span>
-                      <span className="text-[10px] text-gray-400 block truncate">
+                      <span className="text-[11px] text-gray-400 block truncate">
                         {lang !== 'en' ? fromDetail.name : fromDetail.subtitle}
                       </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-1 text-gray-400 group-hover:text-[#00F5D4] pl-2 flex-shrink-0">
-                    <span className="text-[10px] font-bold uppercase hidden sm:inline">{t('change', lang)}</span>
+                    <span className="text-[11px] font-bold uppercase hidden sm:inline">{t('change', lang)}</span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
                     </svg>
@@ -212,23 +212,23 @@ export default function LiveTracking({ view = 'linear', lang = 'en' }) {
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
                           {t('toDestination', lang)}
                         </span>
-                        <span className="text-[9px] font-bold text-gray-400 bg-[#161B22] px-1.5 py-0.2 rounded border border-[#30363D]">
+                        <span className="text-[11px] font-bold text-gray-400 bg-[#161B22] px-1.5 py-0.2 rounded border border-[#30363D]">
                           {toDetail.tag}
                         </span>
                       </div>
                       <span className="text-sm font-black text-white block truncate mt-0.5">
                         {getStationDisplayName(toDetail.name, lang)}
                       </span>
-                      <span className="text-[10px] text-gray-400 block truncate">
+                      <span className="text-[11px] text-gray-400 block truncate">
                         {lang !== 'en' ? toDetail.name : toDetail.subtitle}
                       </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-1 text-gray-400 group-hover:text-[#FF2A54] pl-2 flex-shrink-0">
-                    <span className="text-[10px] font-bold uppercase hidden sm:inline">{t('change', lang)}</span>
+                    <span className="text-[11px] font-bold uppercase hidden sm:inline">{t('change', lang)}</span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
                     </svg>
@@ -259,36 +259,16 @@ export default function LiveTracking({ view = 'linear', lang = 'en' }) {
         </div>
       </div>
 
-      {/* Nearest Stop Radar */}
-      <div className="px-4 mb-4">
-        <div className="glass-card rounded-xl p-3 flex items-center gap-3 border-l-[3px] border-l-[#00F5D4] bg-gradient-to-r from-[#00F5D4]/10 to-transparent">
-          <div className="w-9 h-9 rounded-full bg-[#00F5D4]/20 flex items-center justify-center relative">
-            <div className="absolute inset-0 rounded-full border border-[#00F5D4] animate-ping opacity-50"></div>
-            <svg className="w-4 h-4 text-[#00F5D4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.078 2.027-.231 3.021M15.328 15.328A9.125 9.125 0 0112 18a9.125 9.125 0 01-3.328-2.672M12 18V21M12 3a9 9 0 00-9 9m9-9a9 9 0 019 9" />
-            </svg>
-          </div>
-          <div className="flex-1">
-            <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">{t('nearestRadar', lang)}</p>
-            <p className="text-xs font-bold text-white">{t('nearestStopName', lang)}</p>
-            <p className="text-[#00F5D4] text-[11px] font-medium">{t('nearestStopWalk', lang)}</p>
-          </div>
-        </div>
-      </div>
-
       {/* Live Route & Onboard Card */}
       <div className="px-4 mb-4">
         <div className="glass-card rounded-3xl p-5 relative shadow-xl overflow-hidden">
           <div className="flex justify-between items-center mb-4">
             <div>
-              <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+              <p className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">
                 {lang === 'hi' ? 'सक्रिय बस सेवा' : lang === 'cg' ? 'चालू बस सेवा' : 'Active Service'}
               </p>
               <h3 className="text-xl font-black text-white flex items-center gap-2">
                 BRT {nextBus ? nextBus.route_number : '101'}
-                <span className="bg-[#00F5D4]/10 text-[#00F5D4] text-[10px] px-2 py-0.5 rounded-full border border-[#00F5D4]/30 uppercase tracking-widest font-bold">
-                  Express
-                </span>
               </h3>
             </div>
 
@@ -322,7 +302,7 @@ export default function LiveTracking({ view = 'linear', lang = 'en' }) {
                 <span className="inline-block px-2.5 py-1 bg-[#FF2A54]/10 border border-[#FF2A54]/40 rounded-lg text-[#FF2A54] text-xs font-black animate-pulse">
                   {nextBus.duration} {t('mins', lang)}
                 </span>
-                <p className="text-[10px] text-gray-400 mt-1">
+                <p className="text-[11px] text-gray-400 mt-1">
                   {nextBus.stopsCount} {t('intermediateStops', lang)}
                 </p>
               </div>
@@ -343,7 +323,7 @@ export default function LiveTracking({ view = 'linear', lang = 'en' }) {
               </div>
               <div>
                 <p className="text-xs font-bold text-white">{t('destAlarm', lang)}</p>
-                <p className="text-[10px] text-gray-400">{t('destAlarmDesc', lang)}</p>
+                <p className="text-[11px] text-gray-400">{t('destAlarmDesc', lang)}</p>
               </div>
             </div>
             <button
@@ -362,14 +342,15 @@ export default function LiveTracking({ view = 'linear', lang = 'en' }) {
 
       {/* Matching Buses List */}
       <div className="px-4">
-        <h3 className="text-sm font-black text-white uppercase tracking-wider mb-3 flex items-center justify-between">
+        <h3 className="text-sm font-black text-white uppercase tracking-wider mb-1 flex flex-col gap-0.5">
           <span>
             {lang === 'hi' ? `सभी निर्धारित फेरे (${matchingTrips.length})` : lang === 'cg' ? `जम्मो फेरा (${matchingTrips.length})` : `All Scheduled Departures (${matchingTrips.length})`}
           </span>
-          <span className="text-[10px] text-gray-400 font-semibold lowercase">
-            {lang === 'hi' ? 'स्टॉप देखने हेतु टैप करें' : lang === 'cg' ? 'स्टॉप देखे बर टैप करव' : 'tap to expand stops'}
+          <span className="text-[11px] text-gray-400 font-semibold normal-case tracking-normal">
+            {lang === 'hi' ? 'स्टॉप देखने हेतु टैप करें' : lang === 'cg' ? 'स्टॉप देखे बर टैप करव' : 'Tap a bus to see its stops'}
           </span>
         </h3>
+        <div className="mb-2" />
 
         <div className="flex flex-col gap-2.5">
           {matchingTrips.map((trip, idx) => {
@@ -396,7 +377,7 @@ export default function LiveTracking({ view = 'linear', lang = 'en' }) {
                         <span className="text-gray-500 text-xs">➔</span>
                         <span className="text-xs font-bold text-gray-300">{trip.arrTime}</span>
                         {isNext && (
-                          <span className="bg-[#00F5D4] text-[#0D1117] text-[9px] font-black px-1.5 py-0.5 rounded ml-1">
+                          <span className="bg-[#00F5D4] text-[#0D1117] text-[11px] font-black px-1.5 py-0.5 rounded ml-1">
                             {lang === 'hi' ? 'अगली बस' : lang === 'cg' ? 'अगली बस' : 'NEXT'}
                           </span>
                         )}

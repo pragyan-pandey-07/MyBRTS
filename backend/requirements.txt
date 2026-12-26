@@ -1,6 +1,4 @@
 fastapi
 uvicorn[standard]
-sqlalchemy
-asyncpg
 pydantic
-psycopg2-binary
+# Not used yet (models.py is not wired in): sqlalchemy, asyncpg, psycopg2-binary

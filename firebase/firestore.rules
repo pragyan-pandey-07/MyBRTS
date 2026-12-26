@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function str(v, n) { return v is string && v.size() <= n; }
+    function optStr(v, n) { return v == null || str(v, n); }
+
+    // Crowd reports: anyone signed in (anonymously) can read, post, and confirm.
+    match /reports/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.type in ['late','crowded','skipped','breakdown','ac','unsafe','clean','ontime']
+        && optStr(request.resource.data.route, 10)
+        && optStr(request.resource.data.stop, 60)
+        && optStr(request.resource.data.note, 200)
+        && optStr(request.resource.data.nickname, 30)
+        && request.resource.data.confirmedBy.size() == 0
+        && request.resource.data.createdAt == request.time;
+      // Confirm = add exactly your own uid to confirmedBy, nothing else changes.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedBy'])
+        && request.resource.data.confirmedBy.size() == resource.data.confirmedBy.size() + 1
+        && request.resource.data.confirmedBy.hasAll(resource.data.confirmedBy)
+        && request.auth.uid in request.resource.data.confirmedBy
+        && !(request.auth.uid in resource.data.confirmedBy);
+      allow delete: if false;
+    }
+
+    // Live shared buses: one document per user (id == uid).
+    match /live/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && optStr(request.resource.data.route, 10)
+        && optStr(request.resource.data.heading, 60)
+        && optStr(request.resource.data.current_stop, 60)
+        && optStr(request.resource.data.next_stop, 60)
+        && optStr(request.resource.data.nickname, 30)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if signedIn() && uid == request.auth.uid;
+    }
+
+    // Discussion boards and replies.
+    match /posts/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.board in ['general','lostfound','safety']
+        && str(request.resource.data.body, 500) && request.resource.data.body.size() > 0
+        && optStr(request.resource.data.nickname, 30)
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
